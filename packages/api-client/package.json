@@ -1,0 +1,21 @@
+{
+  "name": "@bumpo/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generated TypeScript API client from Bumpo FastAPI OpenAPI spec",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "generate": "node ../../apps/api/scripts/generate_openapi_client.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "axios": "^1.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.6"
+  },
+  "publishConfig": {
+    "access": "private"
+  }
+}

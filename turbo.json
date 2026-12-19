@@ -1,0 +1,18 @@
+$schema = "https://turbo.build/schema.json"
+
+pipeline:
+  build:
+    depends_on: ["^build"]
+    outputs: [".next/**", "dist/**", ".turbo/**"]
+  dev:
+    cache: false
+  lint:
+    outputs: []
+  typecheck:
+    outputs: []
+  test:
+    outputs: []
+  generate-client:
+    outputs: ["packages/api-client/src/**"]
+
+globalPipeline: ["build"]

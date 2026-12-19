@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "jsx": "react-native",
+    "lib": ["DOM", "ESNext"],
+    "moduleResolution": "node",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ESNext",
+    "types": ["@types/react", "react-native"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@bumpo/ui-tokens": ["../../packages/ui-tokens/src"],
+      "@bumpo/domain": ["../../packages/domain/src"],
+      "@bumpo/api-client": ["../../packages/api-client/src"]
+    }
+  },
+  "exclude": ["node_modules", "babel.config.js", "metro.config.js", "jest.config.js"]
+}

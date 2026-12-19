@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: bumpo
+          POSTGRES_PASSWORD: bumpo
+          POSTGRES_DB: bumpo
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U bumpo -d bumpo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+      - name: Install Python deps
+        working-directory: ./apps/api
+        run: uv sync --dev
+      - name: Ruff check
+        working-directory: ./apps/api
+        run: uv run ruff check .
+      - name: Ruff format check
+        working-directory: ./apps/api
+        run: uv run ruff format --check .
+      - name: Mypy
+        working-directory: ./apps/api
+        run: uv run mypy .
+      - name: Run migrations
+        working-directory: ./apps/api
+        env:
+          DATABASE_URL: postgresql+asyncpg://bumpo:bumpo@localhost:5432/bumpo
+          REDIS_URL: redis://localhost:6379/0
+          BUMPO_SECRET_KEY: test-secret-key
+          BUMPO_ENVIRONMENT: test
+        run: uv run alembic upgrade head
+      - name: Pytest
+        working-directory: ./apps/api
+        env:
+          DATABASE_URL: postgresql+asyncpg://bumpo:bumpo@localhost:5432/bumpo
+          REDIS_URL: redis://localhost:6379/0
+          BUMPO_SECRET_KEY: test-secret-key
+          BUMPO_ENVIRONMENT: test
+        run: uv run pytest
+
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+      - name: Install deps
+        run: pnpm install --frozen-lockfile
+      - name: Lint (prettier + eslint)
+        run: pnpm --filter @bumpo/* lint
+      - name: Typecheck
+        run: pnpm --filter @bumpo/* typecheck
+      - name: Test
+        run: pnpm --filter @bumpo/* test
+      - name: Build
+        run: pnpm --filter @bumpo/* build
+
+  generate-client:
+    runs-on: ubuntu-latest
+    needs: [python]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+      - name: Generate API client
+        working-directory: ./apps/api
+        run: |
+          uv sync --dev
+          uv run python scripts/generate_openapi_client.py
+      - name: Check for changes
+        run: |
+          git diff --quiet packages/api-client || (echo "API client is out of date. Run scripts/generate_openapi_client.py and commit." && exit 1)

@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Bumpo",
+    "slug": "bumpo",
+    "version": "0.1.0",
+    "scheme": "bumpo",
+    "plugins": ["expo-router", "expo-notifications"],
+    "ios": {
+      "bundleIdentifier": "com.ake544.bumpo"
+    },
+    "android": {
+      "package": "com.ake544.bumpo"
+    },
+    "web": {
+      "favicon": "assets/favicon.png"
+    }
+  }
+}

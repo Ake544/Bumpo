@@ -1,0 +1,6 @@
+# Bumpo monorepo
+# pnpm workspaces + Turborepo
+
+packages:
+  - packages/*
+  - apps/*/package.json
