@@ -286,21 +286,6 @@ Choose the hosting region by measuring latency from your target users.
 
 ---
 
-## Roadmap
-
-- [x] Product spec and system architecture
-- [ ] Foundations: monorepo, CI, auth, onboarding, i18n
-- [ ] Profiles and Pod creation (3-field gate, roles, share cards)
-- [ ] Discovery: embeddings, feed, hybrid search
-- [ ] Core loop: applications, Accept flow, group chat, notifications
-- [ ] Workspace: resources, sprint board, DMs, peer connect, Shipped flow
-- [ ] Trust and safety: moderation tools, rate limits, stale-Pod archiving
-- [ ] Closed beta in Addis Ababa
-
-**Planned after v1:** regional expansion (city, country, continent, global), monetization (featured Pods, verified users, local and global payments), and one-click auto-resume export from verified shipped collabs.
-
----
-
 ## Contributing
 
 Contributions are welcome once the project opens up. Until then, issues and discussions are the best way to share feedback.

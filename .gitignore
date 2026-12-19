@@ -46,3 +46,6 @@ yarn-error.log*
 
 # Misc
 *.tsbuildinfo
+
+# Local-only (not tracked)
+ROADMAP.md
