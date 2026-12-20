@@ -42,7 +42,7 @@ Talented people with skills and people with ideas rarely find each other, and wh
 
 | Area | Highlights | Status |
 |---|---|---|
-| **Onboarding** | Email/password, Google, and Telegram login; required country plus optional city; multi-language profiles; two onboarding paths ("I have an idea" / "I have a skill") | :white_circle: Planned |
+| **Onboarding** | Email/password login; required country plus optional city; multi-language profiles; two onboarding paths ("I have an idea" / "I have a skill") | :white_circle: Planned |
 | **Profiles** | Skills with levels, proof-of-work link cards, availability, verified shipped collabs counter, peer endorsements tied to completed Pods | :white_circle: Planned |
 | **Pods** | Templates for Startup/MVP, Creator/Automation, and Portfolio/Learning Sprint; structured open roles with hours and compensation type; readiness tags; auto-generated share cards | :white_circle: Planned |
 | **Discovery** | Personalized "For You" feed using vector similarity, hybrid semantic search with hard filters, a Find a Pod / Find Builders toggle | :white_circle: Planned |
@@ -230,8 +230,6 @@ Create the `.env` files from the examples above. The main variables for the API:
 | `DATABASE_URL` | Async PostgreSQL connection string |
 | `REDIS_URL` | Redis connection string |
 | `JWT_PRIVATE_KEY` / `JWT_PUBLIC_KEY` | Signing and verifying access tokens |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth |
-| `TELEGRAM_BOT_TOKEN` | Telegram login and notifications |
 | `R2_ACCOUNT_ID` / `R2_ACCESS_KEY` / `R2_SECRET_KEY` / `R2_BUCKET` | Image storage |
 | `EMBEDDING_MODEL` / `EMBEDDING_API_KEY` | Embedding provider or local model name |
 | `SENTRY_DSN` | Error tracking (optional locally) |
