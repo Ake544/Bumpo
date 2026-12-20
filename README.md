@@ -40,16 +40,24 @@ Talented people with skills and people with ideas rarely find each other, and wh
 
 ## Core Features
 
-| Area | Highlights |
-|---|---|
-| **Onboarding** | Email/password, Google, and Telegram login; required country plus optional city; multi-language profiles; two onboarding paths ("I have an idea" / "I have a skill") |
-| **Profiles** | Skills with levels, proof-of-work link cards, availability, verified shipped collabs counter, peer endorsements tied to completed Pods |
-| **Pods** | Templates for Startup/MVP, Creator/Automation, and Portfolio/Learning Sprint; structured open roles with hours and compensation type; readiness tags; auto-generated share cards |
-| **Discovery** | Personalized "For You" feed using vector similarity, hybrid semantic search with hard filters, a Find a Pod / Find Builders toggle |
-| **Applications** | Quick Pitch cards, applicant inbox grouped by role, one-click Accept that auto-creates the team membership and chat access |
-| **Workspace** | Pod group chat, match-first direct messages, shared resource links (Drive, GitHub, Figma), a 14-day sprint Kanban, a "Shipped" milestone |
-| **Networking** | Skill peer circles and mutual connect requests |
-| **Trust & safety** | Rate limiting, reports and moderation queue, member removal, automatic archiving of stale Pods |
+| Area | Highlights | Status |
+|---|---|---|
+| **Onboarding** | Email/password, Google, and Telegram login; required country plus optional city; multi-language profiles; two onboarding paths ("I have an idea" / "I have a skill") | :white_circle: Planned |
+| **Profiles** | Skills with levels, proof-of-work link cards, availability, verified shipped collabs counter, peer endorsements tied to completed Pods | :white_circle: Planned |
+| **Pods** | Templates for Startup/MVP, Creator/Automation, and Portfolio/Learning Sprint; structured open roles with hours and compensation type; readiness tags; auto-generated share cards | :white_circle: Planned |
+| **Discovery** | Personalized "For You" feed using vector similarity, hybrid semantic search with hard filters, a Find a Pod / Find Builders toggle | :white_circle: Planned |
+| **Applications** | Quick Pitch cards, applicant inbox grouped by role, one-click Accept that auto-creates the team membership and chat access | :white_circle: Planned |
+| **Workspace** | Pod group chat, match-first direct messages, shared resource links (Drive, GitHub, Figma), a 14-day sprint Kanban, a "Shipped" milestone | :white_circle: Planned |
+| **Networking** | Skill peer circles and mutual connect requests | :white_circle: Planned |
+| **Trust & safety** | Rate limiting, reports and moderation queue, member removal, automatic archiving of stale Pods | :white_circle: Planned |
+
+### Implementation status
+
+- :white_circle: = Not yet started (skeleton structure only)
+- :white_check_mark: = Implemented
+
+Currently all features are at the skeleton stage. Repository layout, CI config, docker-compose, env examples, and module directory structure exist; no business logic, models, migrations, or frontend screens are implemented yet.
+
 
 ---
 
