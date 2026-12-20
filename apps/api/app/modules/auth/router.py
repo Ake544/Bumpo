@@ -22,7 +22,7 @@ async def signup(
     session: AsyncSession = Depends(get_db),
     svc: Service = Depends(get_service),
 ) -> TokenResponse:
-    await rate_limit(None, key=f'signup:{data.email}', rate=1.0, capacity=5)  # type: ignore[arg-type]
+    await rate_limit(None, key=f'signup:{data.email}', rate=1.0, capacity=5)
     user = await svc.signup(session, data)
     tokens = await svc.tokens_for_user(user)
     return TokenResponse(**tokens)
@@ -34,7 +34,7 @@ async def login(
     session: AsyncSession = Depends(get_db),
     svc: Service = Depends(get_service),
 ) -> TokenResponse:
-    await rate_limit(None, key=f'login:{data.email}', rate=1.0, capacity=5)  # type: ignore[arg-type]
+    await rate_limit(None, key=f'login:{data.email}', rate=1.0, capacity=5)
     user = await svc.authenticate(session, data.email, data.password)
     if not user:
         raise HTTPException(

@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.base import Base, CreatedAt, DeletedAt, UpdatedAt
 
 if TYPE_CHECKING:
+    from app.modules.pods.models import Pod
     from app.modules.profiles.models import Profile, UserSkill
 
 
@@ -27,6 +28,9 @@ class User(Base):
     )
     skills: Mapped[list['UserSkill']] = relationship(
         'UserSkill', back_populates='user', cascade='all, delete-orphan'
+    )
+    pods: Mapped[list['Pod']] = relationship(
+        'Pod', back_populates='owner', cascade='all, delete-orphan'
     )
 
     created_at: Mapped[CreatedAt]

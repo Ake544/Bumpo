@@ -1,4 +1,4 @@
-import { Button, Text, TextInput, View, SafeAreaView, ScrollView, TouchableOpacity, StyleSheet, Picker, Platform } from 'react-native';
+import { Button, Text, TextInput, View, SafeAreaView, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 
@@ -37,7 +37,6 @@ export default function SignupScreen() {
       }
       const data = await res.json();
       if (data.access_token) {
-        // TODO: store token in expo-secure-store
         router.replace('/(tabs)/index');
       }
     } catch {
@@ -86,16 +85,12 @@ export default function SignupScreen() {
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Country (required)</Text>
-            <Picker
-              selectedValue={countryCode}
-              onValueChange={setCountryCode}
-              style={styles.picker}
-              itemStyle={{ color: INK, fontSize: 14 }}
-            >
-              <Picker.Item label="Ethiopia (ET)" value="ET" />
-              <Picker.Item label="Kenya (KE)" value="KE" />
-              <Picker.Item label="Nigeria (NG)" value="NG" />
-            </Picker>
+            <TextInput
+              style={styles.input}
+              value={countryCode}
+              onChangeText={setCountryCode}
+              placeholder="ET"
+            />
           </View>
 
           <View style={styles.inputGroup}>
@@ -110,16 +105,12 @@ export default function SignupScreen() {
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Language</Text>
-            <Picker
-              selectedValue={language}
-              onValueChange={setLanguage}
-              style={styles.picker}
-              itemStyle={{ color: INK, fontSize: 14 }}
-            >
-              <Picker.Item label="English" value="en" />
-              <Picker.Item label="Amharic (አማርኛ)" value="am" />
-              <Picker.Item label="Afaan Oromo" value="om" />
-            </Picker>
+            <TextInput
+              style={styles.input}
+              value={language}
+              onChangeText={setLanguage}
+              placeholder="en"
+            />
           </View>
 
           <TouchableOpacity
@@ -164,17 +155,6 @@ const styles = StyleSheet.create({
   inputGroup: { marginBottom: 16 },
   label: { fontSize: 13, fontWeight: '700', color: INK2, marginBottom: 6 },
   input: {
-    width: '100%',
-    height: 48,
-    borderWidth: 1,
-    borderColor: LINE,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    fontSize: 14,
-    color: INK,
-    backgroundColor: '#fff',
-  },
-  picker: {
     width: '100%',
     height: 48,
     borderWidth: 1,

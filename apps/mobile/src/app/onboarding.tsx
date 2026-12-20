@@ -1,4 +1,4 @@
-import { Button, Text, TextInput, View, SafeAreaView, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { Button, Text, TextInput, View, SafeAreaView, ScrollView, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 
@@ -60,9 +60,12 @@ export default function OnboardingScreen() {
 
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Country</Text>
-              <PickerOS value={countryCode} onValueChange={setCountryCode}>
-                <PickerOS.Item label="Ethiopia (ET)" value="ET" />
-              </PickerOS>
+              <TextInput
+                style={styles.input}
+                value={countryCode}
+                onChangeText={setCountryCode}
+                placeholder="ET"
+              />
             </View>
 
             <View style={styles.inputGroup}>
@@ -130,7 +133,6 @@ export default function OnboardingScreen() {
             style={[styles.button, { backgroundColor: ORANGE }]}
             onPress={handleNext}
             disabled={!path}
-            opacity={!path ? 0.5 : 1}
           >
             <Text style={styles.buttonText}>
               {path === 'idea' ? 'Create a Pod' : 'Set up my profile'}
@@ -178,11 +180,12 @@ export default function OnboardingScreen() {
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Level</Text>
-            <PickerOS value="intermediate" onValueChange={() => {}}>
-              <PickerOS.Item label="Beginner" value="beginner" />
-              <PickerOS.Item label="Intermediate" value="intermediate" />
-              <PickerOS.Item label="Advanced" value="advanced" />
-            </PickerOS>
+            <TextInput
+              style={styles.input}
+              value="intermediate"
+              editable={false}
+              placeholder="Intermediate"
+            />
           </View>
 
           <View style={styles.inputGroup}>
@@ -196,23 +199,16 @@ export default function OnboardingScreen() {
                 <Text style={styles.addButtonText}>Add</Text>
               </TouchableOpacity>
             </View>
-            <View style={styles.checkedRow}>
-              <View style={styles.checkedCover} />
-              <Text style={styles.checkedTitle}>Hana Reels</Text>
-              <Text style={styles.checkedSubtitle}>12 edited shorts</Text>
-              <View style={styles.checkedChip}>
-                <View style={styles.checkedChipColor} />
-                <Text style={styles.checkedChipText}>Link checked</Text>
-              </View>
-            </View>
           </View>
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Availability</Text>
-            <PickerOS value="open" onValueChange={() => {}}>
-              <PickerOS.Item label="Open to collabs · 10 hrs/week" value="open" />
-              <PickerOS.Item label="Not available" value="closed" />
-            </PickerOS>
+            <TextInput
+              style={styles.input}
+              value="Open to collabs · 10 hrs/week"
+              editable={false}
+              placeholder="Open to collabs"
+            />
           </View>
         </View>
 
@@ -228,24 +224,6 @@ export default function OnboardingScreen() {
     </SafeAreaView>
   );
 }
-
-// Platform-agnostic picker wrapper
-const PickerOS = (props: any) => {
-  if (Platform.OS === 'ios') {
-    return <PickerIOS {...props} />;
-  }
-  return <PickerAndroid {...props} />;
-};
-
-const PickerIOS = (props: any) => {
-  const { Picker } = require('react-native');
-  return <Picker {...props} mode="dropdown" />;
-};
-
-const PickerAndroid = (props: any) => {
-  const { Picker } = require('react-native');
-  return <Picker {...props} />;
-};
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: BACKGROUND },
@@ -342,12 +320,6 @@ const styles = StyleSheet.create({
   buttonText: { color: INK, fontSize: 15, fontWeight: '700' },
   bottomBar: { marginTop: 20, paddingHorizontal: 4 },
   proofRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-  checkedCover: { width: 84, height: 48, backgroundColor: '#CFD9FF', borderRadius: 14 },
-  checkedTitle: { fontSize: 14, fontWeight: '700', color: INK },
-  checkedSubtitle: { fontSize: 12, color: MUTED },
-  checkedChip: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
-  checkedChipColor: { width: 8, height: 8, backgroundColor: '#0E7A4F', borderRadius: 4, marginRight: 6 },
-  checkedChipText: { fontSize: 11, fontWeight: '600', color: '#0E7A4F' },
   addButton: { paddingHorizontal: 12, paddingVertical: 14 },
   addButtonText: { fontSize: 14, fontWeight: '600', color: BLUE },
 });

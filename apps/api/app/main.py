@@ -10,7 +10,9 @@ from app.core.db import engine
 from app.core.error_handler import add_error_handlers
 from app.core.logging import RequestIDMiddleware, configure_logging
 from app.core.redis import close_redis
+from app.modules.applications.router import router as applications_router
 from app.modules.auth.router import router as auth_router
+from app.modules.pods.router import router as pods_router
 
 configure_logging()
 
@@ -21,6 +23,8 @@ add_cors(app)
 add_error_handlers(app)
 
 app.include_router(auth_router)
+app.include_router(pods_router)
+app.include_router(applications_router)
 
 
 @app.on_event('shutdown')

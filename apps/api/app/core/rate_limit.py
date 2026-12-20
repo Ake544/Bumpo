@@ -1,9 +1,10 @@
 """Redis token-bucket rate limiter dependency."""
 
 import time
+from typing import Any
 
 import redis.asyncio as redis  # type: ignore[import-untyped]
-from fastapi import HTTPException, Request, status
+from fastapi import HTTPException, status
 
 from app.core.redis import get_redis
 
@@ -53,7 +54,7 @@ class TokenBucket:
         return bool(allowed)
 
 
-async def rate_limit(request: Request, key: str, rate: float, capacity: int) -> None:
+async def rate_limit(request: Any, key: str, rate: float, capacity: int) -> None:
     redis_client = await get_redis()
     bucket = TokenBucket(redis_client, key, rate, capacity)
     if not await bucket.consume():
