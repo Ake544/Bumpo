@@ -1,0 +1,39 @@
+"""FastAPI application entry point."""
+
+from typing import Any
+
+from fastapi import FastAPI
+
+from app.core.config import settings
+from app.core.cors import add_cors
+from app.core.db import engine
+from app.core.error_handler import add_error_handlers
+from app.core.logging import RequestIDMiddleware, configure_logging
+from app.core.redis import close_redis
+from app.modules.auth.router import router as auth_router
+
+configure_logging()
+
+app = FastAPI(title='Bumpo API', version='0.1.0')
+
+app.add_middleware(RequestIDMiddleware)
+add_cors(app)
+add_error_handlers(app)
+
+app.include_router(auth_router)
+
+
+@app.on_event('shutdown')
+async def shutdown() -> None:
+    await close_redis()
+    await engine.dispose()
+
+
+@app.get('/health')
+async def health() -> dict[str, Any]:
+    return {'status': 'ok', 'environment': settings.environment}
+
+
+@app.get('/ready')
+async def ready() -> dict[str, Any]:
+    return {'status': 'ready', 'environment': settings.environment}
