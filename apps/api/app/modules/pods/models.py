@@ -38,6 +38,8 @@ class Pod(Base):
         server_default=text('now()'), nullable=False
     )
     embedding: Mapped[Vector1024]
+    embedding_model: Mapped[str | None] = mapped_column(nullable=True)
+    embedding_version: Mapped[str | None] = mapped_column(nullable=True)
     search_tsv: Mapped[TSVECTOR | None] = mapped_column(nullable=True)
 
     owner: Mapped['User'] = relationship('User', back_populates='pods')

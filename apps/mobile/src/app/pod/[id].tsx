@@ -33,6 +33,9 @@ export default function PodDetailScreen() {
             <TouchableOpacity style={styles.applyButton} onPress={handleApply}>
               <Text style={styles.applyText}>Apply</Text>
             </TouchableOpacity>
+            <TouchableOpacity style={styles.chatButton} onPress={() => router.push(`/chat/${params.id}`)}>
+              <Text style={styles.chatText}>Chat</Text>
+            </TouchableOpacity>
           </View>
 
           <Text style={styles.sectionTitle}>The pitch</Text>
@@ -82,6 +85,8 @@ const styles = StyleSheet.create({
   meta: { fontSize: 13, color: MUTED },
   applyButton: { paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#E8EDFF', borderRadius: 12 },
   applyText: { fontSize: 13, fontWeight: '700', color: BLUE },
+  chatButton: { paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#fff', borderWidth: 1, borderColor: LINE, borderRadius: 12, marginLeft: 8 },
+  chatText: { fontSize: 13, fontWeight: '600', color: INK },
   sectionTitle: { fontSize: 16, fontWeight: '700', color: INK, marginTop: 20, marginBottom: 8 },
   pitchText: { fontSize: 14, color: INK2, lineHeight: 20 },
   roleCard: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#F6F7FA', borderRadius: 16, padding: 16, marginTop: 8 },

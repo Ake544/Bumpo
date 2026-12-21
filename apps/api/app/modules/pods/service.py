@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
+from app.core.embeddings import embedding_service
 from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -135,9 +136,31 @@ class Service:
         return list(result.scalars().all())
 
     async def embed_pod(self, session: AsyncSession, pod_id: UUID) -> None:
-        """Build canonical text for a Pod, store embedding (stub - worker calls this)."""
+        """Build canonical text for a Pod, embed, store vector + model/version."""
         result = await session.execute(select(Pod).where(Pod.id == pod_id))
         pod = result.scalar_one_or_none()
         if not pod:
             return
-        # Embedding is handled by the ARQ worker; this just marks intent.
+
+        parts = [pod.title or '']
+        if pod.problem_summary:
+            parts.append(pod.problem_summary)
+        if pod.category:
+            parts.append(f'category: {pod.category}')
+        if pod.readiness_tags:
+            parts.append(f'tags: {", ".join(pod.readiness_tags)}')
+        if pod.languages:
+            parts.append(f'languages: {", ".join(pod.languages)}')
+        if pod.city:
+            parts.append(f'city: {pod.city}')
+        if pod.country_code:
+            parts.append(f'country: {pod.country_code}')
+
+        canonical = ' | '.join(p for p in parts if p)
+
+        provider = embedding_service()
+        vector = await provider.embed_text(canonical)
+
+        pod.embedding = vector
+        pod.embedding_model = provider.model
+        pod.embedding_version = provider.version

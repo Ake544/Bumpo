@@ -75,6 +75,12 @@ export class BumpoClient {
   async acceptApplication(applicationId: string) {
     return this.client.post(`/v1/applications/${applicationId}/accept`);
   }
+  async getMessages(conversationId: string, params?: { limit?: number; cursor?: string }) {
+    return this.client.get(`/v1/conversations/${conversationId}/messages`, { params });
+  }
+  async sendMessage(conversationId: string, body: { kind?: string; body?: string; client_msg_id?: string; reply_to?: string }) {
+    return this.client.post(`/v1/conversations/${conversationId}/messages`, body);
+  }
 
   async health() {
     return this.client.get('/health');
