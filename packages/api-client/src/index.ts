@@ -82,10 +82,75 @@ export class BumpoClient {
     return this.client.post(`/v1/conversations/${conversationId}/messages`, body);
   }
 
+  // ---- Connections ----
+  async listConnections(params?: { status?: string }) {
+    return this.client.get('/v1/connections', { params });
+  }
+  async connectPeer(body: { peer_id: string }) {
+    return this.client.post('/v1/connections', body);
+  }
+  async acceptConnection(connectionId: string) {
+    return this.client.post(`/v1/connections/${connectionId}/accept`);
+  }
+  async declineConnection(connectionId: string) {
+    return this.client.post(`/v1/connections/${connectionId}/decline`);
+  }
+
+  // ---- Resources ----
+  async createResource(body: { pod_id: string; title: string; url: string; kind?: string }) {
+    return this.client.post('/v1/resources', body);
+  }
+  async listResources(podId: string) {
+    return this.client.get(`/v1/resources/pods/${podId}`);
+  }
+  async deleteResource(resourceId: string) {
+    return this.client.delete(`/v1/resources/${resourceId}`);
+  }
+
+  // ---- Sprint tasks ----
+  async createSprintTask(body: { pod_id: string; title: string; status?: string; assignee_id?: string }) {
+    return this.client.post('/v1/sprint-tasks', body);
+  }
+  async listSprintTasks(podId: string) {
+    return this.client.get(`/v1/sprint-tasks/pods/${podId}`);
+  }
+  async updateSprintTask(taskId: string, body: { title?: string; status?: string; assignee_id?: string }) {
+    return this.client.patch(`/v1/sprint-tasks/${taskId}`, body);
+  }
+  async deleteSprintTask(taskId: string) {
+    return this.client.delete(`/v1/sprint-tasks/${taskId}`);
+  }
+
+  // ---- Notifications ----
+  async listNotifications(params?: { unread_only?: boolean }) {
+    return this.client.get('/v1/notifications', { params });
+  }
+  async markNotificationsRead(body: { notification_ids: string[] }) {
+    return this.client.post('/v1/notifications/mark-read', body);
+  }
+
+  // ---- Teams ----
+  async createTeam(body: { pod_id: string; name: string }) {
+    return this.client.post('/v1/teams', body);
+  }
+  async listTeams(podId: string) {
+    return this.client.get(`/v1/teams/pods/${podId}`);
+  }
+
+  // ---- Endorsements ----
+  async createEndorsement(body: { pod_id: string; endorsee_id: string }) {
+    return this.client.post('/v1/endorsements', body);
+  }
+  async listEndorsements(podId: string) {
+    return this.client.get(`/v1/endorsements/pods/${podId}`);
+  }
+
+  // ---- Health ----
   async health() {
     return this.client.get('/health');
   }
 
+  // ---- Stubbed endpoints (501 until implemented) ----
   async stub() {
     return this.client.get('/v1/_stub');
   }
