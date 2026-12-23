@@ -2,10 +2,12 @@
 
 from typing import Any
 
+import sentry_sdk
 from fastapi import FastAPI
 
 from app.core.config import settings
 from app.core.cors import add_cors
+from app.core.csrf import CSRFMiddleware
 from app.core.db import engine
 from app.core.error_handler import add_error_handlers
 from app.core.logging import RequestIDMiddleware, configure_logging
@@ -24,10 +26,20 @@ from app.modules.teams.router import router as teams_router
 
 configure_logging()
 
+if settings.sentry_dsn:
+    sentry_sdk.init(
+        dsn=settings.sentry_dsn,
+        environment=settings.environment,
+        release='bumpo@0.1.0',
+        traces_sample_rate=0.1,
+        send_default_pii=False,
+    )
+
 app = FastAPI(title='Bumpo API', version='0.1.0')
 
 app.add_middleware(RequestIDMiddleware)
 add_cors(app)
+app.add_middleware(CSRFMiddleware)
 add_error_handlers(app)
 
 app.include_router(auth_router)

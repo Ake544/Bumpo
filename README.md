@@ -42,21 +42,21 @@ Talented people with skills and people with ideas rarely find each other, and wh
 
 | Area | Highlights | Status |
 |---|---|---|
-| **Onboarding** | Email/password login; required country plus optional city; multi-language profiles; two onboarding paths ("I have an idea" / "I have a skill") | :white_circle: Planned |
-| **Profiles** | Skills with levels, proof-of-work link cards, availability, verified shipped collabs counter, peer endorsements tied to completed Pods | :white_circle: Planned |
-| **Pods** | Templates for Startup/MVP, Creator/Automation, and Portfolio/Learning Sprint; structured open roles with hours and compensation type; readiness tags; auto-generated share cards | :white_circle: Planned |
-| **Discovery** | Personalized "For You" feed using vector similarity, hybrid semantic search with hard filters, a Find a Pod / Find Builders toggle | :white_circle: Planned |
-| **Applications** | Quick Pitch cards, applicant inbox grouped by role, one-click Accept that auto-creates the team membership and chat access | :white_circle: Planned |
-| **Workspace** | Pod group chat, match-first direct messages, shared resource links (Drive, GitHub, Figma), a 14-day sprint Kanban, a "Shipped" milestone | :white_circle: Planned |
-| **Networking** | Skill peer circles and mutual connect requests | :white_circle: Planned |
-| **Trust & safety** | Rate limiting, reports and moderation queue, member removal, automatic archiving of stale Pods | :white_circle: Planned |
+| **Onboarding** | Email/password login; required country plus optional city; multi-language profiles; two onboarding paths ("I have an idea" / "I have a skill") | :white_check_mark: Implemented |
+| **Profiles** | Skills with levels, proof-of-work link cards, availability, verified shipped collabs counter, peer endorsements tied to completed Pods | :white_check_mark: Implemented |
+| **Pods** | Templates for Startup/MVP, Creator/Automation, and Portfolio/Learning Sprint; structured open roles with hours and compensation type; readiness tags; auto-generated share cards | :white_check_mark: Implemented |
+| **Discovery** | Personalized "For You" feed using vector similarity, hybrid semantic search with hard filters, a Find a Pod / Find Builders toggle | :white_check_mark: Implemented |
+| **Applications** | Quick Pitch cards, applicant inbox grouped by role, one-click Accept that auto-creates the team membership and chat access | :white_check_mark: Implemented |
+| **Workspace** | Pod group chat, match-first direct messages, shared resource links (Drive, GitHub, Figma), a 14-day sprint Kanban, a "Shipped" milestone | :white_check_mark: Implemented |
+| **Networking** | Skill peer circles and mutual connect requests | :white_check_mark: Implemented |
+| **Trust & safety** | Rate limiting, reports and moderation queue, member removal, automatic archiving of stale Pods | :white_check_mark: Partially implemented |
 
 ### Implementation status
 
 - :white_circle: = Not yet started (skeleton structure only)
 - :white_check_mark: = Implemented
 
-Currently all features are at the skeleton stage. Repository layout, CI config, docker-compose, env examples, and module directory structure exist; no business logic, models, migrations, or frontend screens are implemented yet.
+Days 1–4 complete: auth, profiles, pods, roles, applications, chat, discovery, realtime WebSocket, workspace, networking, notifications, connections, endorsements, sprint tasks, resources. Day 5 (hardening, deployment, beta launch) in progress — production Dockerfile, CSRF protection, upload validation, Sentry, and archive_stale_pods worker are implemented; production deploy, E2E tests, and launch activities remain.
 
 
 ---

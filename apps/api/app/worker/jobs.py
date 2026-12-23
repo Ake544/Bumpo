@@ -6,14 +6,16 @@ TODO docstrings describing intended behavior.
 
 import json
 import logging
+from datetime import UTC, datetime, timedelta
 from typing import Any, cast
 from uuid import UUID
 
 import redis.asyncio as redis  # type: ignore[import-untyped]
-from sqlalchemy import text
+from sqlalchemy import text, update
 
 from app.core.config import settings
 from app.core.db import async_session
+from app.modules.pods.models import Pod
 
 logger = logging.getLogger('worker')
 
@@ -106,8 +108,23 @@ async def warm_og_card(ctx: Any, pod_id: str) -> None:
 
 
 async def archive_stale_pods(ctx: Any) -> None:
-    """TODO: cron job — Pods inactive for 21 days move to inactive (stubbed)."""
-    logger.info('archive_stale_pods stub')
+    """Cron job: Pods inactive for 21 days move to 'inactive' status."""
+    cutoff = datetime.now(UTC) - timedelta(days=21)
+    async with async_session() as session:
+        result = await session.execute(
+            update(Pod)
+            .where(Pod.status.in_(['open', 'active']))
+            .where(Pod.last_activity_at < cutoff)
+            .where(Pod.deleted_at.is_(None))
+            .values(status='inactive')
+            .returning(Pod.id)
+        )
+        archived_ids = [str(row[0]) for row in result.fetchall()]
+        await session.commit()
+    if archived_ids:
+        logger.info(
+            'archived stale pods', extra={'pod_ids': archived_ids, 'count': len(archived_ids)}
+        )
 
 
 async def _redis() -> redis.Redis:
