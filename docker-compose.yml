@@ -1,13 +1,13 @@
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: bumpo-postgres
+    container_name: bumpo-postgre
     environment:
       POSTGRES_USER: bumpo
       POSTGRES_PASSWORD: bumpo
       POSTGRES_DB: bumpo
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - bumpo_postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -20,7 +20,7 @@ services:
     image: redis:7-alpine
     container_name: bumpo-redis
     ports:
-      - "6379:6379"
+      - "6380:6379"
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - bumpo_redis_data:/data
@@ -34,7 +34,7 @@ services:
     build:
       context: ./apps/api
       dockerfile: Dockerfile
-    container_name: bumpo-api
+    container_name: bumpo-backend
     command: api
     env_file:
       - ./apps/api/.env
@@ -44,7 +44,7 @@ services:
       redis:
         condition: service_healthy
     ports:
-      - "8000:8000"
+      - "8002:8000"
     volumes:
       - ./apps/api:/app
 
@@ -62,7 +62,7 @@ services:
       redis:
         condition: service_healthy
     ports:
-      - "8001:8001"
+      - "8003:8001"
     volumes:
       - ./apps/api:/app
 

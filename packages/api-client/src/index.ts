@@ -2,7 +2,7 @@
 // Generated TypeScript API client from the Bumpo FastAPI OpenAPI spec.
 // Regenerate with: make generate-client  (apps/api/scripts/generate_openapi_client.py)
 
-import axios, { AxiosInstance } from 'axios';
+import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
 
 export type Json = Record<string, unknown>;
 
@@ -28,17 +28,20 @@ export class BumpoClient {
     this.client.defaults.headers.common['Authorization'] = `Bearer ${token}`;
   }
 
-  async signup(body: {
-    email: string;
-    password: string;
-    country_code: string;
-    city?: string;
-    language?: string;
-  }) {
-    return this.client.post('/v1/auth/signup', body);
+  async signup(
+    body: {
+      email: string;
+      password: string;
+      country_code: string;
+      city?: string;
+      language?: string;
+    },
+    config?: AxiosRequestConfig
+  ) {
+    return this.client.post('/v1/auth/signup', body, config);
   }
-  async login(body: { email: string; password: string }) {
-    return this.client.post('/v1/auth/login', body);
+  async login(body: { email: string; password: string }, config?: AxiosRequestConfig) {
+    return this.client.post('/v1/auth/login', body, config);
   }
   async refresh(body: { refresh_token: string }) {
     return this.client.post('/v1/auth/refresh', body);

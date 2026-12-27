@@ -3,12 +3,9 @@
 from typing import TYPE_CHECKING
 
 from sqlalchemy import Index
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.base import Base, CreatedAt, Id, UpdatedAt
-
-if TYPE_CHECKING:
-    from app.modules.pods.models import Pod
 
 
 class Conversation(Base):
@@ -17,14 +14,6 @@ class Conversation(Base):
     pod_id: Mapped[Id | None] = mapped_column(nullable=True)
     type: Mapped[str] = mapped_column(nullable=False)  # pod|dm
     title: Mapped[str | None] = mapped_column(nullable=True)
-
-    pod: Mapped['Pod'] = relationship('Pod', back_populates='conversation')
-    members: Mapped[list['ConversationMember']] = relationship(
-        'ConversationMember', back_populates='conversation', cascade='all, delete-orphan'
-    )
-    messages: Mapped[list['Message']] = relationship(
-        'Message', back_populates='conversation', cascade='all, delete-orphan'
-    )
 
     created_at: Mapped[CreatedAt]
     updated_at: Mapped[UpdatedAt]
@@ -41,8 +30,6 @@ class ConversationMember(Base):
     conversation_id: Mapped[Id]
     user_id: Mapped[Id]
     last_read_message_id: Mapped[Id | None] = mapped_column(nullable=True)
-
-    conversation: Mapped[Conversation] = relationship('Conversation', back_populates='members')
 
     created_at: Mapped[CreatedAt]
     updated_at: Mapped[UpdatedAt]
@@ -63,8 +50,6 @@ class Message(Base):
     body: Mapped[str | None] = mapped_column(nullable=True)
     reply_to: Mapped[Id | None] = mapped_column(nullable=True)
     pinned: Mapped[bool] = mapped_column(default=False, nullable=False)
-
-    conversation: Mapped[Conversation] = relationship('Conversation', back_populates='messages')
 
     created_at: Mapped[CreatedAt]
     updated_at: Mapped[UpdatedAt]

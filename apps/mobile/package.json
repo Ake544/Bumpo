@@ -12,25 +12,25 @@
     "test": "echo \"no tests yet\""
   },
   "dependencies": {
-    "expo": "~52.0",
-    "expo-status-bar": "~1.12",
-    "expo-router": "~4.0",
-    "react": "18.3",
-    "react-native": "0.76",
+    "@bumpo/api-client": "workspace:*",
+    "@bumpo/domain": "workspace:*",
+    "@bumpo/ui-tokens": "workspace:*",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@tanstack/react-query": "^5.56",
     "axios": "^1.7",
-    "expo-secure-store": "~13.0",
-    "expo-notifications": "~0.29",
-    "@react-native-async-storage/async-storage": "1.21",
-    "@bumpo/ui-tokens": "workspace:*",
-    "@bumpo/domain": "workspace:*",
-    "@bumpo/api-client": "workspace:*"
+    "expo": "^58.0.0",
+    "expo-notifications": "~58.1.12",
+    "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
+    "expo-status-bar": "~58.0.6",
+    "react": "~19.3.0",
+    "react-native": "~0.88.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25",
-    "@types/react": "~18.3",
-    "typescript": "^5.6",
     "@react-native/metro-config": "^0.76",
-    "prettier": "^3.3"
+    "@types/react": "~19.3.4",
+    "prettier": "^3.3",
+    "typescript": "^6.0.3"
   }
 }

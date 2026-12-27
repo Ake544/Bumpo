@@ -2,22 +2,20 @@
 
 from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import CheckConstraint, Index, String, text
+from sqlalchemy import CheckConstraint, ForeignKey, Index, String, text
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TSVECTOR
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.base import Base, CreatedAt, DeletedAt, Id, UpdatedAt, Vector1024
+from app.core.base import Base, CreatedAt, DeletedAt, Id, UpdatedAt
 
 if TYPE_CHECKING:
     from app.modules.applications.models import Application, PodMember
-    from app.modules.auth.models import User
-    from app.modules.chat.models import Conversation
 
 
 class Pod(Base):
     """A project/idea with open roles."""
 
-    owner_id: Mapped[Id]
+    owner_id: Mapped[Id] = mapped_column(ForeignKey('user.id', ondelete='CASCADE'))
     title: Mapped[str] = mapped_column(nullable=False)
     problem_summary: Mapped[str | None] = mapped_column(nullable=True)
     category: Mapped[str] = mapped_column(nullable=False)  # startup|creator|sprint
@@ -37,34 +35,16 @@ class Pod(Base):
     last_activity_at: Mapped[CreatedAt] = mapped_column(
         server_default=text('now()'), nullable=False
     )
-    embedding: Mapped[Vector1024]
+    embedding: Mapped[str | None] = mapped_column(String, nullable=True)
     embedding_model: Mapped[str | None] = mapped_column(nullable=True)
     embedding_version: Mapped[str | None] = mapped_column(nullable=True)
-    search_tsv: Mapped[TSVECTOR | None] = mapped_column(nullable=True)
-
-    owner: Mapped['User'] = relationship('User', back_populates='pods')
-    roles: Mapped[list['PodRole']] = relationship(
-        'PodRole', back_populates='pod', cascade='all, delete-orphan'
-    )
-    members: Mapped[list['PodMember']] = relationship(
-        'PodMember', back_populates='pod', cascade='all, delete-orphan'
-    )
-    conversation: Mapped['Conversation'] = relationship(
-        'Conversation', back_populates='pod', uselist=False
-    )
+    search_tsv: Mapped[str | None] = mapped_column(TSVECTOR, nullable=True)
 
     created_at: Mapped[CreatedAt]
     updated_at: Mapped[UpdatedAt]
     deleted_at: Mapped[DeletedAt]
 
     __table_args__ = (
-        Index(
-            'ix_pods_embedding_cosine',
-            'embedding',
-            postgresql_using='hnsw',
-            postgresql_with={'m': 16, 'ef_construction': 64},
-            opclasses={'embedding': 'vector_cosine_ops'},
-        ),
         Index('ix_pods_search_tsv_gin', 'search_tsv', postgresql_using='gin'),
         Index('ix_pods_status_country', 'status', 'country_code'),
         Index('ix_pods_owner_id', 'owner_id'),
@@ -75,7 +55,7 @@ class Pod(Base):
 class PodRole(Base):
     """An open role within a Pod."""
 
-    pod_id: Mapped[Id]
+    pod_id: Mapped[Id] = mapped_column(ForeignKey('pod.id', ondelete='CASCADE'))
     title: Mapped[str] = mapped_column(nullable=False)
     seats: Mapped[int] = mapped_column(nullable=False, default=1)
     seats_filled: Mapped[int] = mapped_column(nullable=False, default=0)
@@ -86,11 +66,6 @@ class PodRole(Base):
     hours_max: Mapped[int | None] = mapped_column(nullable=True)
     screening_question: Mapped[str | None] = mapped_column(nullable=True)
     is_open: Mapped[bool] = mapped_column(default=True, nullable=False)
-
-    pod: Mapped[Pod] = relationship('Pod', back_populates='roles')
-    applications: Mapped[list['Application']] = relationship(
-        'Application', back_populates='role', cascade='all, delete-orphan'
-    )
 
     created_at: Mapped[CreatedAt]
     updated_at: Mapped[UpdatedAt]

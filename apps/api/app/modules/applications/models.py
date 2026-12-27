@@ -2,26 +2,21 @@
 
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Index, UniqueConstraint, text
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import ForeignKey, Index, UniqueConstraint, text
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.base import Base, CreatedAt, Id, UpdatedAt
-
-if TYPE_CHECKING:
-    from app.modules.pods.models import PodRole
 
 
 class Application(Base):
     """A builder's application to a Pod role."""
 
-    role_id: Mapped[Id]
-    applicant_id: Mapped[Id]
+    role_id: Mapped[Id] = mapped_column(ForeignKey('podrole.id', ondelete='CASCADE'))
+    applicant_id: Mapped[Id] = mapped_column(ForeignKey('user.id', ondelete='CASCADE'))
     quick_pitch: Mapped[str] = mapped_column(nullable=False)
     status: Mapped[str] = mapped_column(
         nullable=False, default='pending'
     )  # pending|shortlisted|accepted|declined|withdrawn
-
-    role: Mapped['PodRole'] = relationship('PodRole', back_populates='applications')
 
     created_at: Mapped[CreatedAt]
     updated_at: Mapped[UpdatedAt]
@@ -37,12 +32,10 @@ class Application(Base):
 class PodMember(Base):
     """A member of a Pod team roster."""
 
-    pod_id: Mapped[Id]
-    user_id: Mapped[Id]
-    role_id: Mapped[Id | None] = mapped_column(nullable=True)
+    pod_id: Mapped[Id] = mapped_column(ForeignKey('pod.id', ondelete='CASCADE'))
+    user_id: Mapped[Id] = mapped_column(ForeignKey('user.id', ondelete='CASCADE'))
+    role_id: Mapped[Id | None] = mapped_column(ForeignKey('podrole.id', ondelete='SET NULL'), nullable=True)
     joined_at: Mapped[CreatedAt] = mapped_column(server_default=text('now()'), nullable=False)
-
-    pod = relationship('Pod', back_populates='members')
 
     created_at: Mapped[CreatedAt]
     updated_at: Mapped[UpdatedAt]

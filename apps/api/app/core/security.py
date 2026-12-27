@@ -12,7 +12,7 @@ from app.core.config import settings
 ALGORITHM = settings.algorithm
 
 pwd_context = CryptContext(
-    schemes=['argon2id'],
+    schemes=['argon2'],
     deprecated='auto',
     argon2__time_cost=settings.argon2_time_cost,
     argon2__memory_cost=settings.argon2_memory_cost,

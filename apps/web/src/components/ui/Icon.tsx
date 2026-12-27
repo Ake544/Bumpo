@@ -1,0 +1,61 @@
+import { cn } from '@/lib/cn';
+
+const iconPaths = {
+  plus: 'M12 5v14M5 12h14',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3',
+  link: 'M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1',
+  users:
+    'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3',
+  shield:
+    'M12 3l2.4 1.8 3-.1 1 2.8 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-1 2.8-3-.1L12 21l-2.4-1.8-3 .1-1-2.8L3.2 14.7l.9-2.9-.9-2.9 2.4-1.8 1-2.8 3 .1zM8.5 12l2.5 2.5 4.5-5',
+  globe:
+    'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+  pin: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  folder:
+    'M3 6a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  'arrow-right': 'M5 12h14M13 6l6 6-6 6',
+  'chevron-down': 'M6 9l6 6 6-6',
+  'chevron-left': 'M15 6l-6 6 6 6',
+  close: 'M6 6l12 12M18 6L6 18',
+  lightbulb:
+    'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
+  route: 'M14 7l3-3 3 3-3 3M17 4v7a5 5 0 0 1-5 5H4',
+  bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
+  chat: 'M21 12a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4z',
+  home: 'M3 11l9-8 9 8M5 9.5V21h14V9.5',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  filter: 'M4 6h16M7 12h10M10 18h4',
+  google: 'M21 12a9 9 0 1 1-2.6-6.4M12 12h9',
+  telegram: 'M21 3L10 14M21 3l-7 18-4-7-7-4z',
+} as const;
+
+export type IconName = keyof typeof iconPaths;
+
+export function Icon({
+  name,
+  className,
+  size = 20,
+}: {
+  name: IconName;
+  className?: string;
+  size?: number;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={cn('shrink-0', className)}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={iconPaths[name]} />
+    </svg>
+  );
+}
