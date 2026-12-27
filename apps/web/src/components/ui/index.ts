@@ -20,3 +20,5 @@ export type { CoverCircleTone, CoverTone } from './PodCover';
 export { ProgressBar } from './ProgressBar';
 export { Select } from './Select';
 export type { SelectOption, SelectProps } from './Select';
+export { Tag, tagBaseClasses, tagClasses, tagVariantClasses } from './Tag';
+export type { TagProps, TagVariant } from './Tag';

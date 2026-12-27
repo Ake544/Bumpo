@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 
@@ -62,9 +62,11 @@ export function PodCover({
 export function CoverCircle({
   tone = 'orange',
   className,
+  style,
 }: {
   tone?: CoverCircleTone;
   className?: string;
+  style?: CSSProperties;
 }) {
   return (
     <span
@@ -73,6 +75,7 @@ export function CoverCircle({
         circleToneClasses[tone],
         className
       )}
+      style={style}
     />
   );
 }

@@ -161,6 +161,18 @@
     border-radius: 20px;
   }
 
+  .seg-control {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 13px;
+    background: #e7eaf3;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: var(--shadow-glass);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+
   /* Legacy helper classes kept for screens that have not been rebuilt yet */
   .btn-primary,
   .btn-accent,
