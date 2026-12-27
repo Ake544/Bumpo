@@ -1,3 +1,6 @@
-import { App as ExpoApp } from 'expo-router/build/qualified-entry';
+import React from 'react';
+import WelcomeScreen from './src/app/WelcomeScreen';
 
-export default ExpoApp;
+export default function App() {
+  return <WelcomeScreen />;
+}
