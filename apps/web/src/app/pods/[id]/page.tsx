@@ -46,7 +46,7 @@ export default async function PodDetailPage({ params }: PodPageProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="border-b border-line bg-white">
+      <nav className="fixed inset-x-0 top-0 z-40 border-b border-line bg-white">
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <a href="/" className="font-extrabold text-brand-blue">
@@ -58,6 +58,7 @@ export default async function PodDetailPage({ params }: PodPageProps) {
           </div>
         </div>
       </nav>
+      <div aria-hidden="true" className="h-[65px]" />
 
       <div className="max-w-6xl mx-auto py-8 px-4">
         {/* Hero */}

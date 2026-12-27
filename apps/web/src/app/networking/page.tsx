@@ -40,7 +40,7 @@ export default function NetworkingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="border-b border-line bg-white">
+      <nav className="fixed inset-x-0 top-0 z-40 border-b border-line bg-white">
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <a href="/" className="font-extrabold text-brand-blue">
@@ -52,6 +52,7 @@ export default function NetworkingPage() {
           </div>
         </div>
       </nav>
+      <div aria-hidden="true" className="h-[65px]" />
 
       <div className="max-w-4xl mx-auto py-8 px-4">
         <h2 className="text-[38px] font-extrabold text-ink mb-6">Network</h2>

@@ -193,6 +193,10 @@ export function FeedPage() {
           initials={identity.initials}
           searchValue={query}
           onSearchChange={setQuery}
+          onSearchSubmit={(value) => {
+            const next = value.trim();
+            if (next) router.push(`/search?q=${encodeURIComponent(next)}`);
+          }}
         />
 
         <div className="container-page pb-16 pt-10">

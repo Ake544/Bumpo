@@ -16,17 +16,20 @@ export function WebAppNav({
   initials = 'HT',
   searchValue = '',
   onSearchChange,
+  onSearchSubmit,
 }: {
   active?: WebNavKey;
   initials?: string;
   searchValue?: string;
   onSearchChange?: (value: string) => void;
+  onSearchSubmit?: (value: string) => void;
 }) {
   return (
-    <nav
-      aria-label="Primary"
-      className="nav-glass relative z-[3] mx-6 mt-[14px] flex h-[60px] items-center justify-between py-[10px] pl-[18px] pr-4"
-    >
+    <>
+      <nav
+        aria-label="Primary"
+        className="nav-glass fixed left-6 right-6 top-[14px] z-40 flex h-[60px] items-center justify-between py-[10px] pl-[18px] pr-4"
+      >
       <div className="flex items-center gap-8">
         <BrandMark href="/" size="compact" priority />
 
@@ -58,6 +61,12 @@ export function WebAppNav({
           type="text"
           value={searchValue}
           onChange={(event) => onSearchChange?.(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && onSearchSubmit) {
+              event.preventDefault();
+              onSearchSubmit(searchValue);
+            }
+          }}
           aria-label="Search"
           placeholder="Search skills, Pods or builders"
           autoComplete="off"
@@ -94,6 +103,8 @@ export function WebAppNav({
           <Avatar initials={initials} tone={1} />
         </Link>
       </div>
-    </nav>
+      </nav>
+      <div aria-hidden="true" className="mx-6 mt-[14px] h-[60px]" />
+    </>
   );
 }

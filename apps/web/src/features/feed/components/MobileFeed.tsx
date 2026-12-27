@@ -52,7 +52,8 @@ export function MobileFeed({
 
   return (
     <>
-      <header className="relative z-[2] flex h-[60px] items-center justify-between px-4">
+      <div aria-hidden="true" className="h-[60px] shrink-0" />
+      <header className="fixed inset-x-0 top-0 z-30 flex h-[60px] items-center justify-between bg-background px-4">
         <BrandMark
           href="/"
           size="sm"

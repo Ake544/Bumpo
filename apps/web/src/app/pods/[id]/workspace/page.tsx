@@ -33,7 +33,8 @@ export default function PodWorkspacePage({
 
   return (
     <div className="flex h-screen flex-col bg-background">
-      <nav className="border-b border-line bg-white h-16 flex items-center justify-between px-4">
+      <div aria-hidden="true" className="h-16 shrink-0" />
+      <nav className="fixed inset-x-0 top-0 z-40 border-b border-line bg-white h-16 flex items-center justify-between px-4">
         <Link href="/feed" className="text-sm text-muted hover:text-brand-blue">
           ← Back to feed
         </Link>
