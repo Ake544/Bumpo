@@ -9,7 +9,8 @@ export type TagVariant =
   | 'orange'
   | 'green'
   | 'grey'
-  | 'darkGlass';
+  | 'darkGlass'
+  | 'whiteGlass';
 
 export const tagBaseClasses =
   'inline-flex h-[26px] items-center gap-1.5 whitespace-nowrap rounded-[999px] border px-2.5 text-xs font-bold leading-[1.5]';
@@ -22,6 +23,8 @@ export const tagVariantClasses: Record<TagVariant, string> = {
   green: 'border-transparent bg-green-50 text-green',
   grey: 'border-transparent bg-[#EEF0F5] text-ink-2',
   darkGlass: 'border-white/40 bg-[rgba(11,16,32,0.5)] text-white',
+  whiteGlass:
+    'border-[rgba(255,255,255,0.4)] bg-[rgba(255,255,255,0.18)] text-white',
 };
 
 export function tagClasses({

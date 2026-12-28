@@ -30,6 +30,12 @@ const iconPaths = {
   filter: 'M4 6h16M7 12h10M10 18h4',
   google: 'M21 12a9 9 0 1 1-2.6-6.4M12 12h9',
   telegram: 'M21 3L10 14M21 3l-7 18-4-7-7-4z',
+  film: 'M4 5h16v14H4zM9 5v14M15 5v14M4 10h16M4 15h16',
+  'film-panels': 'M4 5h16v14H4zM9 5v14M15 5v14',
+  pencil: 'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',
+  'pencil-simple': 'M4 20l4-1L19 8l-3-3L5 16z',
+  share: 'M4 12v7h16v-7M12 3v12M7 8l5-5 5 5',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
 } as const;
 
 export type IconName = keyof typeof iconPaths;
