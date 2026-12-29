@@ -27,7 +27,7 @@ export function PodDetailMain({
   onApply,
 }: {
   pod: PodDetail;
-  onApply: (roleTitle?: string) => void;
+  onApply: (roleId?: string) => void;
 }) {
   return (
     <>
@@ -136,7 +136,7 @@ export function PodDetailMain({
                 <Button
                   variant="primary"
                   type="button"
-                  onClick={() => onApply(role.title)}
+                  onClick={() => onApply(role.id)}
                 >
                   {pod.actions.applyRole}
                 </Button>

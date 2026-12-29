@@ -9,12 +9,22 @@ import { hasAuthSession } from '@/features/auth/storage';
 import { readSavedPods, writeSavedPods } from '@/features/feed/feed-storage';
 import { readOnboardingDraft } from '@/lib/onboarding-draft';
 
+import {
+  getApplyRoleConfig,
+  getDefaultApplyRoleId,
+} from './apply-data';
+import {
+  getRemainingApplications,
+  recordApplication,
+} from './apply-storage';
 import { MobilePodDetail } from './components/MobilePodDetail';
 import { PodDetailAside } from './components/PodDetailAside';
 import { PodDetailBackdrop } from './components/PodDetailBackdrop';
 import { PodDetailHeader } from './components/PodDetailHeader';
 import { PodDetailMain } from './components/PodDetailMain';
+import { QuickPitchModal } from './components/QuickPitchModal';
 import { POD_DETAIL_COPY, getPodDetail } from './pod-detail-data';
+import type { ApplySubmitPayload } from './use-apply-form';
 
 function getInitials(): string {
   const draft = readOnboardingDraft();
@@ -68,6 +78,8 @@ export function PodDetailPage({ podId }: { podId: string }) {
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
   const [liveMessage, setLiveMessage] = useState('');
+  const [applyRoleId, setApplyRoleId] = useState<string | null>(null);
+  const [remainingApplications, setRemainingApplications] = useState(4);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -78,6 +90,7 @@ export function PodDetailPage({ podId }: { podId: string }) {
 
     setInitials(getInitials());
     setSaved(readSavedPods().includes(pod.id));
+    setRemainingApplications(getRemainingApplications());
     setReady(true);
   }, [pod.id, router]);
 
@@ -157,12 +170,29 @@ export function PodDetailPage({ podId }: { podId: string }) {
     await handleCopyLink();
   }
 
-  function handleApply(roleTitle?: string) {
+  function handleApply(roleId?: string) {
+    const isKnownRole =
+      roleId && pod.roles.items.some((role) => role.id === roleId);
+    setApplyRoleId(isKnownRole ? roleId : getDefaultApplyRoleId(pod));
+  }
+
+  function handleCloseApply() {
+    setApplyRoleId(null);
+  }
+
+  function handleSubmitApplication(payload: ApplySubmitPayload): boolean {
+    if (!recordApplication()) {
+      setLiveMessage('Daily application limit reached.');
+      return false;
+    }
+
+    setRemainingApplications(getRemainingApplications());
+    setApplyRoleId(null);
+    const podName = pod.title.split(':')[0] ?? pod.title;
     setLiveMessage(
-      roleTitle
-        ? `Application for ${roleTitle} is ready to start.`
-        : 'Application is ready to start.'
+      `Application sent to ${podName} for ${payload.roleTitle}.`
     );
+    return true;
   }
 
   function handleReport() {
@@ -186,6 +216,10 @@ export function PodDetailPage({ podId }: { podId: string }) {
       </main>
     );
   }
+
+  const selectedRoleConfig = applyRoleId
+    ? getApplyRoleConfig(applyRoleId, pod)
+    : null;
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-ink lg:min-h-[1700px]">
@@ -253,6 +287,17 @@ export function PodDetailPage({ podId }: { podId: string }) {
           onApply={() => handleApply()}
         />
       </div>
+
+      {applyRoleId && selectedRoleConfig ? (
+        <QuickPitchModal
+          pod={pod}
+          roleConfig={selectedRoleConfig}
+          remaining={remainingApplications}
+          onRoleChange={setApplyRoleId}
+          onClose={handleCloseApply}
+          onSubmit={handleSubmitApplication}
+        />
+      ) : null}
 
       <p role="status" aria-live="polite" className="sr-only">
         {liveMessage}
