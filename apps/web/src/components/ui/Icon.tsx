@@ -39,6 +39,11 @@ const iconPaths = {
   layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
   video: 'M4 5h16v14H4zM10 9l5 3-5 3z',
   document: 'M5 4h11l3 3v13H5zM9 12h6M9 16h6',
+  person:
+    'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0',
+  pushpin: 'M15 4l5 5-3 1-4 4v4l-2 2-3-6-5 1 8-8z',
+  dots: 'M5 12h.01M12 12h.01M19 12h.01',
+  sprint: 'M5 4v17M5 5h12l-2 4 2 4H5',
 } as const;
 
 export type IconName = keyof typeof iconPaths;
