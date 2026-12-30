@@ -26,19 +26,16 @@ import { QuickPitchModal } from './components/QuickPitchModal';
 import { POD_DETAIL_COPY, getPodDetail } from './pod-detail-data';
 import type { ApplySubmitPayload } from './use-apply-form';
 
-function getInitials(): string {
-  const draft = readOnboardingDraft();
-  const fullName = draft?.fullName?.trim();
-  if (fullName) {
-    const initials = fullName
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part.charAt(0).toUpperCase())
-      .join('');
-    if (initials) return initials;
-  }
-  return 'HT';
+function readWorkspaceInitials(fullName: string | undefined): string {
+  const name = fullName?.trim();
+  if (!name) return 'HT';
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join('');
+  return initials || 'HT';
 }
 
 async function writeClipboard(text: string): Promise<boolean> {
@@ -88,7 +85,7 @@ export function PodDetailPage({ podId }: { podId: string }) {
       return;
     }
 
-    setInitials(getInitials());
+    setInitials(readWorkspaceInitials(readOnboardingDraft()?.fullName));
     setSaved(readSavedPods().includes(pod.id));
     setRemainingApplications(getRemainingApplications());
     setReady(true);
@@ -208,7 +205,7 @@ export function PodDetailPage({ podId }: { podId: string }) {
 
   if (!ready) {
     return (
-      <main className="relative min-h-screen overflow-hidden bg-background text-ink lg:min-h-[1700px]">
+      <main className="relative min-h-screen overflow-hidden bg-background text-ink lg:min-h-[1100px]">
         <PodDetailBackdrop />
         <p role="status" className="sr-only">
           {POD_DETAIL_COPY.loadingLabel}
@@ -222,12 +219,12 @@ export function PodDetailPage({ podId }: { podId: string }) {
     : null;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background text-ink lg:min-h-[1700px]">
+    <main className="relative min-h-screen overflow-hidden bg-background text-ink lg:min-h-[1100px]">
       <PodDetailBackdrop />
 
       <div className="relative z-[1] hidden lg:block">
         <WebAppNav
-          active="discover"
+          active="pods"
           initials={initials}
           searchValue={navQuery}
           onSearchChange={setNavQuery}

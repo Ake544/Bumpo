@@ -1,9 +1,79 @@
-import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Image, TextInput, ActivityIndicator, Alert } from 'react-native';
+import * as SecureStore from 'expo-secure-store';
 
 const logo = require('../../assets/logo.png');
 
+const API_URL = 'http://localhost:8000';
+
 export default function WelcomeScreen() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSignup = async () => {
+    if (!email || !password) {
+      Alert.alert('Missing fields', 'Please enter email and password.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch(`${API_URL}/v1/auth/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          password,
+          country_code: 'ET',
+          city: 'Addis Ababa',
+        }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        Alert.alert('Signup failed', err.message || 'Could not create account.');
+        return;
+      }
+      await handleLogin();
+    } catch {
+      Alert.alert('Network error', 'Make sure the API server is running on localhost:8000.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogin = async () => {
+    if (!email || !password) {
+      Alert.alert('Missing fields', 'Please enter email and password.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch(`${API_URL}/v1/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      if (!res.ok) {
+        Alert.alert('Login failed', 'Invalid email or password.');
+        return;
+      }
+      const data = await res.json();
+      const token = data.access_token;
+      if (token) {
+        await SecureStore.setItemAsync('bumpo_token', token);
+        // Navigate to M02 Choose path
+        const { router } = require('expo-router');
+        router.replace('/m02');
+      } else {
+        Alert.alert('Login failed', 'No token received.');
+      }
+    } catch {
+      Alert.alert('Network error', 'Make sure the API server is running on localhost:8000.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <View style={styles.frame}>
       {/* Layer 1: three flat circles */}
@@ -26,21 +96,59 @@ export default function WelcomeScreen() {
 
       {/* Layer 2b: glass login card */}
       <View style={styles.card}>
-        <TouchableOpacity style={styles.btn} activeOpacity={0.8}>
-          <Text style={styles.btnLabel}>Continue with Google</Text>
+        <View style={styles.inputGroup}>
+          <Text style={styles.lbl}>Email</Text>
+          <TextInput
+            style={styles.inp}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="hana@example.com"
+            autoCapitalize="none"
+            keyboardType="email-address"
+            autoCompleteType="email"
+          />
+        </View>
+
+        <View style={styles.inputGroup}>
+          <Text style={styles.lbl}>Password</Text>
+          <TextInput
+            style={styles.inp}
+            value={password}
+            onChangeText={setPassword}
+            placeholder="At least 8 characters"
+            secureTextEntry
+            autoCompleteType="password"
+          />
+        </View>
+
+        {/* Light full-width buttons */}
+        <TouchableOpacity style={styles.lightButton} activeOpacity={0.8} onPress={() => {}}>
+          <Text style={styles.lightButtonText}>Continue with Google</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.btn} activeOpacity={0.8}>
-          <Text style={styles.btnLabel}>Continue with Telegram</Text>
+
+        <TouchableOpacity style={styles.lightButton} activeOpacity={0.8} onPress={() => {}}>
+          <Text style={styles.lightButtonText}>Continue with Telegram</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.btn} activeOpacity={0.8}>
-          <Text style={styles.btnLabel}>Phone number (one-time code)</Text>
+
+        <TouchableOpacity style={styles.lightButton} activeOpacity={0.8} onPress={() => {}}>
+          <Text style={styles.lightButtonText}>Phone number (one-time code)</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.btnPrimary} activeOpacity={0.8}>
-          <Text style={styles.btnPrimaryLabel}>Sign up with email</Text>
+
+        {/* Primary large button */}
+        <TouchableOpacity style={styles.primaryButton} activeOpacity={0.8} onPress={handleSignup}>
+          {loading ? (
+            <ActivityIndicator size="small" color="#FFFFFF" style={styles.loading} />
+          ) : (
+            <Text style={styles.primaryButtonText}>Sign up with email</Text>
+          )}
         </TouchableOpacity>
+
+        {/* Already a member? Log in */}
         <View style={styles.login}>
-          <Text style={styles.loginText}>Already a member? </Text>
-          <Text style={styles.loginLink}>Log in</Text>
+          <Text style={styles.loginText}>Already a member?</Text>
+          <TouchableOpacity style={styles.loginLinkWrap} activeOpacity={0.8} onPress={handleLogin}>
+            <Text style={styles.loginLink}>Log in</Text>
+          </TouchableOpacity>
         </View>
       </View>
     </View>
@@ -148,7 +256,27 @@ const styles = StyleSheet.create({
     shadowRadius: 32,
     elevation: 8,
   },
-  btn: {
+  inputGroup: {
+    marginBottom: 8,
+  },
+  lbl: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#0B1020',
+    marginBottom: 6,
+  },
+  inp: {
+    width: '100%',
+    height: 48,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderColor: '#E3E6EE',
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    color: '#0B1020',
+    fontSize: 14,
+  },
+  lightButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -161,12 +289,12 @@ const styles = StyleSheet.create({
     borderColor: '#E3E6EE',
     backgroundColor: '#FFFFFF',
   },
-  btnLabel: {
+  lightButtonText: {
     fontSize: 15,
     fontWeight: '700',
     color: '#0B1020',
   },
-  btnPrimary: {
+  primaryButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -179,10 +307,13 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
     backgroundColor: '#1444F5',
   },
-  btnPrimaryLabel: {
+  primaryButtonText: {
     fontSize: 16,
     fontWeight: '700',
     color: '#FFFFFF',
+  },
+  loading: {
+    marginLeft: 8,
   },
   login: {
     flexDirection: 'row',
@@ -192,6 +323,9 @@ const styles = StyleSheet.create({
   loginText: {
     fontSize: 13.5,
     color: '#5B6478',
+  },
+  loginLinkWrap: {
+    padding: 4,
   },
   loginLink: {
     fontSize: 13.5,

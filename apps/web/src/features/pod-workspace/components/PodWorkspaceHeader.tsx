@@ -13,6 +13,7 @@ import {
 import {
   workspaceSectionHref,
   type PodWorkspace,
+  type WorkspaceSectionKey,
 } from '../pod-workspace-data';
 import { PodWorkspaceTabs } from './PodWorkspaceTabs';
 import { WorkspaceAvatarStack } from './WorkspaceAvatarStack';
@@ -20,9 +21,11 @@ import { WorkspaceAvatarStack } from './WorkspaceAvatarStack';
 export function PodWorkspaceHeader({
   pod,
   onInvite,
+  active = 'overview',
 }: {
   pod: PodWorkspace;
   onInvite: () => void;
+  active?: WorkspaceSectionKey;
 }) {
   return (
     <header
@@ -82,7 +85,7 @@ export function PodWorkspaceHeader({
         </div>
       </div>
 
-      <PodWorkspaceTabs pod={pod} active="overview" />
+      <PodWorkspaceTabs pod={pod} active={active} />
     </header>
   );
 }

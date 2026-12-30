@@ -334,5 +334,6 @@ export function workspaceSectionHref(
 ): string {
   const base = `/pods/${encodeURIComponent(podId)}`;
   if (section === 'overview') return `${base}/workspace`;
+  if (section === 'chat') return `${base}/group-chat`;
   return `${base}/${section}`;
 }
