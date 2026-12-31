@@ -12,7 +12,7 @@ import { ChatMessageList } from './ChatMessageList';
 import { PinnedBanner } from './PinnedBanner';
 
 const backButtonClasses =
-  'inline-flex h-[38px] w-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-white text-ink transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2';
+  "relative inline-flex h-[38px] w-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-white text-ink transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2";
 
 export function MobilePodGroupChat({
   pod,

@@ -66,7 +66,7 @@ export function BrandMark({
       </span>
       <span
         className={cn(
-          'font-extrabold lowercase leading-none tracking-[-0.03em]',
+          'font-extrabold lowercase leading-[1.5] tracking-[-0.03em]',
           wordmarkSizeClasses[size],
           theme === 'dark' ? 'text-white' : 'text-blue'
         )}

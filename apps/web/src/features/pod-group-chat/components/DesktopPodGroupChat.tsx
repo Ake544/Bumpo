@@ -50,7 +50,7 @@ export function DesktopPodGroupChat({
   return (
     <div
       data-pod-group-chat="desktop"
-      className="relative z-[1] hidden min-h-[900px] lg:block"
+      className="relative z-[1] hidden min-h-[900px] overflow-hidden lg:block"
     >
       <ChatBackdrop variant="desktop" />
 

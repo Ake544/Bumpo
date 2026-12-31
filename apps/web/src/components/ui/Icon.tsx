@@ -35,7 +35,9 @@ const iconPaths = {
   pencil: 'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',
   'pencil-simple': 'M4 20l4-1L19 8l-3-3L5 16z',
   share: 'M4 12v7h16v-7M12 3v12M7 8l5-5 5 5',
-  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  flag: 'M5 4v17M5 5h12l-2 4 2 4H5',
+  'alert-circle':
+    'M12 8v5M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
   layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
   video: 'M4 5h16v14H4zM10 9l5 3-5 3z',
   document: 'M5 4h11l3 3v13H5zM9 12h6M9 16h6',

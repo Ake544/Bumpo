@@ -18,7 +18,7 @@ export function WebAppNav({
   onSearchChange,
   onSearchSubmit,
 }: {
-  active?: WebNavKey;
+  active?: WebNavKey | null;
   initials?: string;
   searchValue?: string;
   onSearchChange?: (value: string) => void;
@@ -35,7 +35,7 @@ export function WebAppNav({
 
         <div className="flex items-center gap-1">
           {NAV_LINKS.map((link) => {
-            const isActive = link.key === active;
+            const isActive = active !== null && link.key === active;
             return (
               <Link
                 key={link.key}
@@ -70,7 +70,7 @@ export function WebAppNav({
           aria-label="Search"
           placeholder="Search skills, Pods or builders"
           autoComplete="off"
-          className="min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] leading-[1.5] text-ink outline-none placeholder:text-muted"
+          className="min-w-0 flex-1 border-0 bg-transparent px-0.5 py-px text-[15px] leading-[1.5] text-ink outline-none placeholder:text-[#757575]"
         />
       </label>
 

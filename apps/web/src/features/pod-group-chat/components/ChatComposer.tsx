@@ -61,7 +61,7 @@ export function ChatComposer({
         value={value}
         onChange={(event) => setValue(event.target.value)}
         autoComplete="off"
-        className="h-12 min-w-0 flex-1 rounded-[12px] border border-line bg-white px-3.5 text-[15px] leading-[1.5] text-ink outline-none placeholder:text-muted focus-visible:border-blue focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
+        className="h-12 min-w-0 flex-1 rounded-[12px] border border-line bg-white px-3.5 text-[15px] leading-[1.5] text-ink outline-none placeholder:text-[#757575] focus-visible:border-blue focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
       />
 
       <button
