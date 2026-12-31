@@ -59,7 +59,9 @@ export function DesktopSprintBoard({
       <div className="container-page relative z-[1] pb-12 pt-6">
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-1">
-            <h2 className="text-h3 text-ink">{SPRINT_COPY.desktopHeading}</h2>
+            <h2 className="text-h3 text-ink [font-feature-settings:normal]">
+              {SPRINT_COPY.desktopHeading}
+            </h2>
             <div className="flex items-center gap-3">
               <ProgressBar
                 value={SPRINT_COPY.progressValue}
