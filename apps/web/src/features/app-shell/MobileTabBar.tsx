@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { Icon, type IconName } from '@/components/ui';
 
-export type MobileTabKey = 'home' | 'search' | 'chats' | 'me';
+export type MobileTabKey = 'home' | 'search' | 'network' | 'chats' | 'me';
 
 const TAB_ITEMS: Array<{
   key: Exclude<MobileTabKey, 'home'>;
@@ -22,7 +22,11 @@ function tabClasses(isActive: boolean) {
 }
 
 export function MobileTabBar({ active = 'home' }: { active?: MobileTabKey }) {
-  const [searchTab, chatsTab, meTab] = TAB_ITEMS;
+  const [, chatsTab, meTab] = TAB_ITEMS;
+  const secondTab =
+    active === 'network'
+      ? { key: 'network' as const, label: 'Network', href: '/networking', icon: 'users' as const }
+      : TAB_ITEMS[0];
 
   return (
     <nav
@@ -39,13 +43,13 @@ export function MobileTabBar({ active = 'home' }: { active?: MobileTabKey }) {
       </Link>
 
       <Link
-        href={searchTab.href}
-        prefetch={searchTab.href !== '/search'}
-        aria-current={active === 'search' ? 'page' : undefined}
-        className={tabClasses(active === 'search')}
+        href={secondTab.href}
+        prefetch={secondTab.href !== '/search'}
+        aria-current={active === secondTab.key ? 'page' : undefined}
+        className={tabClasses(active === secondTab.key)}
       >
-        <Icon name={searchTab.icon} size={20} />
-        {searchTab.label}
+        <Icon name={secondTab.icon} size={20} />
+        {secondTab.label}
       </Link>
 
       <Link
